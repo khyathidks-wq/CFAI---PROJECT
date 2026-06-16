@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Fault Diagnosis</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+            background:linear-gradient(135deg,#0F172A,#1E293B);
+        }
+
+        .login-container{
+            width:400px;
+            padding:40px;
+            border-radius:20px;
+            background:rgba(255,255,255,0.08);
+            backdrop-filter:blur(12px);
+            box-shadow:0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .login-container h2{
+            text-align:center;
+            margin-bottom:25px;
+            color:#14B8A6;
+        }
+
+        .login-container input{
+            width:100%;
+            padding:14px;
+            margin:12px 0;
+            border:none;
+            border-radius:10px;
+            outline:none;
+            box-sizing:border-box;
+        }
+
+        .remember{
+            display:flex;
+            align-items:center;
+            gap:8px;
+            margin:10px 0;
+        }
+
+        .remember input{
+            width:auto;
+            margin:0;
+        }
+
+        .login-btn-submit{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:10px;
+            background:#14B8A6;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        .forgot{
+            display:block;
+            text-align:center;
+            margin-top:15px;
+            color:#F97316;
+            text-decoration:none;
+        }
+
+        .back-home{
+            display:block;
+            text-align:center;
+            margin-top:20px;
+            color:white;
+            text-decoration:none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <h2>Fault Diagnosis Login</h2>
+
+    <form>
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Username"
+            required>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Password"
+            required>
+
+        <div class="remember">
+            <input type="checkbox" id="remember">
+            <label for="remember">Remember Me</label>
+        </div>
+
+        <button
+            type="button"
+            class="login-btn-submit"
+            onclick="login()">
+            Login
+        </button>
+
+        <a href="#" class="forgot">
+            Forgot Password?
+        </a>
+
+        <a href="index.html" class="back-home">
+            ← Back to Home
+        </a>
+
+    </form>
+
+</div>
+
+<script>
+function login() {
+
+    const username =
+        document.getElementById("username").value;
+
+    const password =
+        document.getElementById("password").value;
+
+    if (
+        username === "admin" &&
+        password === "admin123"
+    ) {
+
+        alert("Login Successful");
+        window.location.href = "index.html";
+
+    } else {
+
+        alert("Invalid Username or Password");
+
+    }
+}
+</script>
+
+</body>
+</html>
